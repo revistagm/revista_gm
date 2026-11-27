@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Admin - Revistas y Métricas</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23D95D39'/%3E%3Cpath d='M16 18h14a4 4 0 0 1 4 4v26a3 3 0 0 0-3-3H16V18zm32 0H34a4 4 0 0 0-4 4v26a3 3 0 0 1 3-3h15V18z' fill='%23FBF8F3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <section id="vista-login" class="contenedor-login">
+    <div class="tarjeta tarjeta-login">
+      <div class="icono-login">📖</div>
+      <h1>Acceso Administrador</h1>
+      <p class="subtitulo-login">Gestiona tus revistas digitales y analiza tus lectores.</p>
+      <form id="formulario-login" class="formulario-login">
+        <input type="email" id="campo-correo" placeholder="Correo electrónico" required>
+        <input type="password" id="campo-contrasena" placeholder="Contraseña" required>
+        <button type="submit" id="btn-entrar">Iniciar sesión</button>
+      </form>
+      <p id="error-login" class="texto-error"></p>
+    </div>
+  </section>
+
+  <div id="vista-panel" class="contenedor oculto">
+    <header class="header-panel">
+      <div>
+        <h1>Panel de Revistas</h1>
+        <p class="subtitulo-header">Publica ediciones, genera códigos QR y monitorea el impacto.</p>
+      </div>
+      <div class="acciones-header">
+        <a href="index.html" target="_blank" class="btn-enlace">Ver biblioteca ↗</a>
+        <span class="insignia-vivo">● En vivo</span>
+        <button id="btn-cerrar-sesion" type="button" class="secundario">Cerrar sesión</button>
+      </div>
+    </header>
+
+    <section class="tarjeta">
+      <h2>Subir nueva edición (PDF)</h2>
+      <form id="formulario-subida" class="formulario-subida">
+        <input type="text" id="campo-titulo" placeholder="Título de la edición" required>
+        <input type="file" id="campo-archivo" accept="application/pdf" required>
+        <button type="submit" id="btn-subir">Publicar revista</button>
+      </form>
+      <p id="estado-subida" class="texto-estado"></p>
+    </section>
+
+    <section class="tarjeta">
+      <h2>Ediciones publicadas</h2>
+      <div id="lista-revistas" class="lista-revistas"></div>
+    </section>
+
+    <section id="panel-metricas" class="panel-metricas oculto">
+      <div class="barra-metricas">
+        <h2 id="titulo-metricas">Métricas</h2>
+        <div class="controles-metricas">
+          <select id="filtro-fecha" class="select-filtro">
+            <option value="todo">Todo el historial</option>
+            <option value="hoy">Hoy</option>
+            <option value="7">Últimos 7 días</option>
+            <option value="30">Últimos 30 días</option>
+          </select>
+          <button id="btn-descargar-reporte" type="button" class="acento-suave">⬇ Descargar reporte (CSV)</button>
+        </div>
+      </div>
+
+      <div class="cuadricula-kpi">
+        <div class="tarjeta-kpi">
+          <span>Lectores totales</span>
+          <strong id="kpi-totales">0</strong>
+        </div>
+        <div class="tarjeta-kpi">
+          <span>Leyendo ahora</span>
+          <strong id="kpi-activos">0</strong>
+        </div>
+        <div class="tarjeta-kpi">
+          <span>Retención promedio</span>
+          <strong id="kpi-retencion">0%</strong>
+        </div>
+        <div class="tarjeta-kpi">
+          <span>Página favorita</span>
+          <strong id="kpi-favorita">-</strong>
+        </div>
+      </div>
+
+      <div class="tarjeta resumen-reacciones">
+        <h3>Resumen de reacciones</h3>
+        <div id="lista-reacciones-kpi" class="chips-reacciones"></div>
+      </div>
+
+      <div class="cuadricula-graficas">
+        <div class="tarjeta">
+          <h3>Retención por página (% de lectores)</h3>
+          <canvas id="grafica-retencion"></canvas>
+        </div>
+        <div class="tarjeta">
+          <h3>Interés por página (Reacciones y tiempo promedio)</h3>
+          <canvas id="grafica-interes"></canvas>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="modal-editar" class="modal-fondo oculto">
+    <div class="tarjeta modal-contenido">
+      <h2>Editar edición</h2>
+      <form id="formulario-editar" class="formulario-login">
+        <label for="editar-titulo">Título de la edición</label>
+        <input type="text" id="editar-titulo" required>
+
+        <label for="editar-archivo">Reemplazar PDF (opcional)</label>
+        <input type="file" id="editar-archivo" accept="application/pdf">
+
+        <div class="acciones-modal">
+          <button type="button" id="btn-cancelar-edicion" class="secundario">Cancelar</button>
+          <button type="submit" id="btn-guardar-edicion">Guardar cambios</button>
+        </div>
+      </form>
+      <p id="estado-edicion" class="texto-estado"></p>
+    </div>
+  </div>
+
+  <div id="modal-qr" class="modal-fondo oculto">
+    <div class="tarjeta modal-contenido modal-qr-caja">
+      <h2 id="titulo-qr">Código QR</h2>
+      <p class="subtitulo-login">Escanea para abrir la revista directo en el celular.</p>
+      <div id="contenedor-qr" class="contenedor-qr"></div>
+      <div class="acciones-modal centrado">
+        <button type="button" id="btn-cerrar-qr" class="secundario">Cerrar</button>
+        <button type="button" id="btn-descargar-qr">Descargar PNG</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script type="module" src="js/panelAdmin.js"></script>
+</body>
+</html>

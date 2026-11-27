@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biblioteca de Revistas</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230090C1'/%3E%3Cpath d='M16 18h14a4 4 0 0 1 4 4v26a3 3 0 0 0-3-3H16V18zm32 0H34a4 4 0 0 0-4 4v26a3 3 0 0 1 3-3h15V18z' fill='%23F2F7F9'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/visor.css">
+</head>
+<body>
+  <section id="vista-biblioteca" class="biblioteca oculto">
+    <header class="masthead">
+      <div class="masthead-top">
+        <span class="masthead-kicker">ARCHIVO INTERACTIVO</span>
+        <div class="masthead-marca">
+          <h1>HOLA GM</h1>
+          <span class="masthead-sub">EDICIONES Y LECTURA INFORMÁTIVA</span>
+        </div>
+        <span id="contador-ediciones" class="masthead-pill">COLECCIÓN</span>
+      </div>
+      <nav class="masthead-nav" aria-label="Navegación editorial">
+        <span>NUEVAS EDICIONES</span>
+        <span>•</span>
+        <span>LECTURA INTERACTIVA</span>
+        <span>•</span>
+        <span>CONÓCENOS</span>
+      </nav>
+    </header>
+
+    <main id="grid-biblioteca" class="grid-biblioteca"></main>
+  </section>
+
+  <div id="vista-visor" class="contenedor-visor oculto">
+    <header class="barra-superior">
+      <div class="grupo-titulo">
+        <a href="index.html" class="btn-volver" title="Volver a la biblioteca">← Biblioteca</a>
+        <h1 id="titulo-revista">Cargando...</h1>
+      </div>
+
+      <div class="controles-lectura">
+        <button id="btn-anterior" type="button" title="Página anterior (←)">←</button>
+        <span id="indicador-pagina" class="indicador">0 / 0</span>
+        <button id="btn-siguiente" type="button" title="Página siguiente (→)">→</button>
+        <span class="divisor"></span>
+        <button id="btn-zoom-menos" type="button" title="Alejar">−</button>
+        <span id="indicador-zoom" class="indicador-zoom">100%</span>
+        <button id="btn-zoom-mas" type="button" title="Acercar">+</button>
+        <button id="btn-pantalla-completa" type="button" title="Pantalla completa">⛶</button>
+      </div>
+    </header>
+
+    <main id="escenario" class="escenario">
+      <div id="cargador" class="cargador">
+        <div class="spinner"></div>
+        <span id="texto-cargador">Preparando páginas...</span>
+      </div>
+      <div id="envoltura-zoom" class="envoltura-zoom">
+        <div id="libro-interactivo"></div>
+      </div>
+
+      <aside id="contenedor-reacciones" class="barra-reacciones" aria-label="Reacciones">
+        <button type="button" class="btn-reaccion" data-reaccion="corazon" title="Me encanta">
+          <img src="img/corazon.png" alt="Me encanta">
+        </button>
+        <button type="button" class="btn-reaccion" data-reaccion="feliz" title="Me alegra">
+          <img src="img/feliz.png" alt="Me alegra">
+        </button>
+        <button type="button" class="btn-reaccion" data-reaccion="estrellas" title="Increíble">
+          <img src="img/estrellas.png" alt="Increíble">
+        </button>
+        <button type="button" class="btn-reaccion" data-reaccion="sorprendido" title="Me sorprende">
+          <img src="img/sorprendido.png" alt="Me sorprende">
+        </button>
+        <button type="button" class="btn-reaccion" data-reaccion="10de10" title="10 de 10">
+          <img src="img/10de10.png" alt="10 de 10">
+        </button>
+      </aside>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/page-flip/dist/js/page-flip.browser.min.js"></script>
+  <script type="module" src="js/visor.js"></script>
+</body>
+</html>
