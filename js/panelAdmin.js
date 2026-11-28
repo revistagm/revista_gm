@@ -135,7 +135,7 @@ async function cargarListadoRevistas() {
       return;
     }
 
-    const urlBase = window.location.href.replace(/admin\.html.*$/, '');
+    const urlBase = new URL('./', window.location.href).href;
     const fragmento = document.createDocumentFragment();
 
     revistas.forEach((revista) => {
